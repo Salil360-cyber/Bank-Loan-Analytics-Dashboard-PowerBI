@@ -2,7 +2,7 @@
 
 A two-page Power BI dashboard that helps a bank's lending team track loan volume, money lent and repaid, and how many loans go bad: on 38,576 loans issued in 2021.
 
-**Type:** guided project. I built it by following the Wexllent YouTube tutorial on a bank loan dataset, then checked every KPI in Python and added a risk analysis of my own (see [What I added](#what-i-added)).
+**Type:** guided project. I built it by following an online tutorial on a bank loan dataset, then checked every KPI in Python and added a risk analysis of my own (see [What I added](#what-i-added)).
 **Tools:** Power BI (Power Query, DAX, Azure Map), Excel, Python (pandas)
 
 ![Summary page](images/dashboard_summary.png)
@@ -61,7 +61,7 @@ Both pages share slicers for **grade (A–G)** and **purpose**, a reset-filter b
 ## What I added
 
 - **KPI check in Python:** [`analysis/verify_kpis.py`](analysis/verify_kpis.py) recomputes every dashboard KPI from the raw file; all match ([results](analysis/kpi_check.md)). It also checks data quality: loan IDs are unique, 1,438 job titles are blank (not used in any KPI), and TERM / PURPOSE text needed trimming and consistent case.
-- **Risk analysis:** charge-off rate by grade, term, purpose and verification status, which the tutorial dashboard does not show. Insights 3–5 come from this.
+- **Risk analysis:** charge-off rate by grade, term, purpose and verification status, which the original dashboard does not show. Insights 3–5 come from this.
 
 ## Repository structure
 
@@ -78,8 +78,8 @@ images/     dashboard screenshots
 2. Open `powerbi/Bank_Loan_Analytics_Dashboard.pbix`. If it asks for the data file, point it to `data/Financial_loan_data.xlsx`.
 3. To rerun the check: `pip install pandas openpyxl`, then `python analysis/verify_kpis.py data/Financial_loan_data.xlsx`.
 
-## Credits
+## About the data
 
-Dataset and dashboard idea from the [Wexllent YouTube channel](https://youtube.com/@c_wexllent) tutorial. The data is a public, anonymised US consumer-loan sample used for learning.
+The data is a public, anonymised US consumer-loan sample used for learning.
 
 **Author:** Salil Gokhale · [LinkedIn](https://www.linkedin.com/in/salil-gokhale-analytics) · [GitHub](https://github.com/Salil360-cyber)
